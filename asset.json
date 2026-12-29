@@ -1,0 +1,27 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "leather-strap",
+  "title": "Leather strap",
+  "description": "An adjustable leather strap for Blender that follows any curve: belts, stirrup straps, reins and bag straps.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/leather-strap",
+  "tags": [
+    "belt",
+    "harness",
+    "leather",
+    "saddlery",
+    "strap"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  },
+  "dependencies": {
+    "build": {
+      "StoryUniverseStudio/metal-sheet": "1.2.2"
+    }
+  }
+}
