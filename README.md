@@ -5,6 +5,7 @@ An adjustable leather strap for Blender that follows any curve: belts, stirrup s
 ![Five leather straps made from the same model](images/shapes.jpg)
 
 - **Any path:** put it on a curve, and it bends to follow
+- **Lies on things:** it can turn to sit flat on whatever is under it
 - **Real holes and stitches:** both go right through
 - **Worn:** polished edges, pressed lines and dirt
 - **Three detail levels:** for 4K close-ups, normal shots and backgrounds
@@ -25,6 +26,10 @@ python3 asset-format/asset_tool.py fetch leather-strap
 3. **To follow a curve,** draw one, add the **Leather strap** Geometry Nodes modifier to it, and choose the materials again. Set **Across** to the direction the strap's width should face.
 4. Replace the two placeholder materials. The pictures here show **Leather** from [Leather](https://github.com/StoryUniverseStudio/leather) and **Linen thread** from [Canvas](https://github.com/StoryUniverseStudio/canvas).
 
+**To lie on something,** add [Lay on surface](https://github.com/StoryUniverseStudio/lay-on-surface) to the curve first. Give both modifiers the same Width, set Lift to half the strap's Thickness, and turn on **Face the surface**.
+
+![A stitched leather strap lying across a stone](images/on-a-surface.jpg)
+
 [Riding saddle](https://github.com/StoryUniverseStudio/riding-saddle) shows how to take it round a bar and through a buckle.
 
 Made and tested in Blender 5.3. Older versions haven't been tested.
@@ -37,6 +42,7 @@ Made and tested in Blender 5.3. Older versions haven't been tested.
 | Width, Thickness | The size |
 | Edge radius | How rounded the edges are |
 | Across | The direction the width faces, on a curve |
+| Face the surface | For a curve laid with Lay on surface: the strap turns to lie flat. Across is still used where the curve was left as drawn |
 | End 1, End 2 | Square, Rounded or Pointed |
 | Tip length | For pointed ends |
 | Holes, Hole size | How many, near End 2, and how big |
@@ -92,7 +98,7 @@ Notes for AI agents are in [AGENTS.md](AGENTS.md). The version, and exact versio
 
 ## Textures
 
-None are included. The pictures use [Leather](https://github.com/StoryUniverseStudio/leather), made from the texture below with its colour changed.
+None are included. The pictures use [Leather](https://github.com/StoryUniverseStudio/leather), made from the texture below with its colour changed. The stone is [Stone](https://github.com/StoryUniverseStudio/stone) in [Weathered stone](https://github.com/StoryUniverseStudio/stone-weathered), which lists its own textures.
 
 The leather texture is from [Poly Haven](https://polyhaven.com/), made by Rob Tuytel and released under CC0. No credit is required, but it's deserved.
 
@@ -108,7 +114,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 - **What the AI did:** wrote the Blender Python scripts that generate the models and materials, chose the textures, rendered the previews and wrote this readme.
 - **What a person did:** directed the work, set the quality target and reviewed the results.
-- **What isn't from this process:** the texture images, which are ambientCG's work, as credited above.
+- **What isn't from this process:** the texture images, which are Rob Tuytel's work, as credited above.
 
 ## Licence
 
@@ -116,5 +122,6 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.2.0:** a **Face the surface** setting, off to start with, for straps that lie on something. Everything else is the same
 - **1.1.0:** the adjustable file links to its part instead of holding a copy, so it needs its folder beside it. The shapes and settings are the same
 - **1.0.0:** first version

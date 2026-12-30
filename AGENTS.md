@@ -42,7 +42,8 @@ for name, value in settings.items():
 - **Across** must not point along the curve. For a strap that loops in the YZ plane, use X.
 - **Straight pieces** are centred on the origin, along X, with the underside at about Z = 0.
 - **Holes** are measured from End 2. Background has no holes or stitches.
-- **It doesn't know about collisions.** Draw the curve so that it clears whatever is underneath.
+- **It doesn't know about collisions.** Draw the curve so that it clears whatever is underneath, or put [Lay on surface](https://github.com/StoryUniverseStudio/lay-on-surface) before it, with the same Width.
+- **Face the surface** reads the curve's `contact` and `surface up` point attributes. Where `contact` is 0, or they're missing, it uses Across. The strap never turns over partway along.
 - **Materials:** two slots, set through the **Leather** and **Thread** sockets.
 - **Attributes:** `edge`, `wear`, `cavity`, `grime` and `tone`, all on points, 0 to 1.
 - **UVs:** `UVMap`, where 1 unit is 1 metre.

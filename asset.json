@@ -4,7 +4,7 @@
   "name": "leather-strap",
   "title": "Leather strap",
   "description": "An adjustable leather strap for Blender that follows any curve: belts, stirrup straps, reins and bag straps.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/leather-strap",
@@ -51,6 +51,12 @@
             "type": "vector",
             "default": [0.0, 1.0, 0.0],
             "description": "The direction the width lies in, when it follows a curve"
+          },
+          {
+            "name": "Face the surface",
+            "type": "boolean",
+            "default": false,
+            "description": "For a curve laid down with Lay on surface: the strap turns to lie flat on what is under it. Across is still used where the curve was left as drawn"
           },
           {"name": "End 1", "type": "choice", "default": "Square", "choices": ["Square", "Rounded", "Pointed"]},
           {"name": "End 2", "type": "choice", "default": "Pointed", "choices": ["Square", "Rounded", "Pointed"]},
