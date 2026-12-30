@@ -1,27 +1,152 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.3.0/asset.schema.json",
   "schema": 1,
   "name": "leather-strap",
   "title": "Leather strap",
   "description": "An adjustable leather strap for Blender that follows any curve: belts, stirrup straps, reins and bag straps.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/leather-strap",
-  "tags": [
-    "belt",
-    "harness",
-    "leather",
-    "saddlery",
-    "strap"
-  ],
+  "tags": ["belt", "harness", "leather", "saddlery", "strap"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
-  },
-  "dependencies": {
-    "build": {
-      "StoryUniverseStudio/metal-sheet": "1.2.2"
-    }
+  "blender": {"tested": "5.3"},
+  "dependencies": {"open": {"StoryUniverseStudio/metal-sheet": "1.2.2"}, "build": {"StoryUniverseStudio/metal-sheet": "1.2.2"}},
+  "interface": {
+    "offers": [
+      {
+        "name": "Leather strap",
+        "kind": "node_group",
+        "file": "Leather strap.blend",
+        "settings": [
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {
+            "name": "Length",
+            "type": "number",
+            "unit": "m",
+            "default": 0.6,
+            "min": 0.02,
+            "max": 50.0,
+            "description": "Not used when the object is a curve: the strap then follows the curve from end to end"
+          },
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.028, "min": 0.004, "max": 1.0},
+          {"name": "Thickness", "type": "number", "unit": "m", "default": 0.0035, "min": 0.0006, "max": 0.03},
+          {
+            "name": "Edge radius",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0011,
+            "min": 0.0001,
+            "max": 0.01,
+            "description": "How rounded the edges are"
+          },
+          {
+            "name": "Across",
+            "type": "vector",
+            "default": [0.0, 1.0, 0.0],
+            "description": "The direction the width lies in, when it follows a curve"
+          },
+          {"name": "End 1", "type": "choice", "default": "Square", "choices": ["Square", "Rounded", "Pointed"]},
+          {"name": "End 2", "type": "choice", "default": "Pointed", "choices": ["Square", "Rounded", "Pointed"]},
+          {
+            "name": "Tip length",
+            "type": "number",
+            "unit": "m",
+            "default": 0.03,
+            "min": 0.002,
+            "max": 1.0,
+            "description": "For pointed ends"
+          },
+          {"name": "Holes", "type": "integer", "default": 0, "min": 0, "max": 200, "description": "In a row near End 2. None at Background"},
+          {"name": "Hole size", "type": "number", "unit": "m", "default": 0.0055, "min": 0.001, "max": 0.05},
+          {"name": "First hole", "type": "number", "unit": "m", "default": 0.055, "min": 0.004, "max": 5.0, "description": "From End 2"},
+          {"name": "Hole spacing", "type": "number", "unit": "m", "default": 0.025, "min": 0.003, "max": 1.0},
+          {"name": "Stitched", "type": "boolean", "default": false, "description": "A row of stitches along each edge"},
+          {
+            "name": "Stitch",
+            "type": "number",
+            "unit": "m",
+            "default": 0.006,
+            "min": 0.002,
+            "max": 0.05,
+            "description": "From one stitch to the next"
+          },
+          {
+            "name": "Stitch inset",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0042,
+            "min": 0.001,
+            "max": 0.1,
+            "description": "From the edge"
+          },
+          {
+            "name": "Crease",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "The line pressed in along each edge"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000, "description": "A different strap for each number"},
+          {
+            "name": "Unevenness",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Stretched and slightly wavy"
+          },
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.5, "min": 0.0, "max": 1.0},
+          {"name": "Dirt", "type": "number", "unit": "factor", "default": 0.4, "min": 0.0, "max": 1.0}
+        ],
+        "slots": ["Leather", "Thread"],
+        "attributes": ["UVMap", "cavity", "edge", "grime", "tone", "wear"]
+      },
+      {"name": "Leather strap", "kind": "object", "file": "Leather strap.blend"}
+    ],
+    "ready_made": [
+      {
+        "file": "Leather strap - Hero.blend",
+        "level": "Hero",
+        "items": [
+          {"name": "Belt 1000", "size": [1.0, 0.0345, 0.0038]},
+          {"name": "Holed strap 600", "size": [0.6, 0.0284, 0.0049]},
+          {"name": "Plain strap 600", "size": [0.6, 0.0284, 0.0038]},
+          {"name": "Thin strap 300", "size": [0.3, 0.0163, 0.0027]},
+          {"name": "Wide strap 500", "size": [0.5, 0.0605, 0.0058]}
+        ]
+      },
+      {
+        "file": "Leather strap - Standard.blend",
+        "level": "Standard",
+        "items": [
+          {"name": "Belt 1000", "size": [1.0, 0.0345, 0.0038]},
+          {"name": "Holed strap 600", "size": [0.6, 0.0284, 0.0038]},
+          {"name": "Plain strap 600", "size": [0.6, 0.0284, 0.0038]},
+          {"name": "Thin strap 300", "size": [0.3, 0.0163, 0.0027]},
+          {"name": "Wide strap 500", "size": [0.5, 0.0605, 0.0047]}
+        ]
+      },
+      {
+        "file": "Leather strap - Background.blend",
+        "level": "Background",
+        "items": [
+          {"name": "Belt 1000", "size": [1.0, 0.034, 0.0035]},
+          {"name": "Holed strap 600", "size": [0.6, 0.028, 0.0035]},
+          {"name": "Plain strap 600", "size": [0.6, 0.028, 0.0035]},
+          {"name": "Thin strap 300", "size": [0.3, 0.016, 0.0025]},
+          {"name": "Wide strap 500", "size": [0.5, 0.06, 0.0045]}
+        ]
+      }
+    ]
   }
 }

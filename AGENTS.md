@@ -47,6 +47,7 @@ for name, value in settings.items():
 - **Attributes:** `edge`, `wear`, `cavity`, `grime` and `tone`, all on points, 0 to 1.
 - **UVs:** `UVMap`, where 1 unit is 1 metre.
 - **Detail levels:** Hero, Standard and Background share the same names, sizes and origins, so they can be swapped.
+- **The parts inside are linked, not copied.** `Leather strap.blend` links to [Metal sheet](https://github.com/StoryUniverseStudio/metal-sheet), so keep its folder beside this one. A file that appends it gets the same links. The ready-made files hold finished shapes and need nothing else.
 
 ## Change it
 

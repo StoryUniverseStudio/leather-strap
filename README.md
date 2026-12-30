@@ -12,6 +12,14 @@ An adjustable leather strap for Blender that follows any curve: belts, stirrup s
 
 ## Quick start
 
+The adjustable file links to [Metal sheet](https://github.com/StoryUniverseStudio/metal-sheet). This gets everything, at the right versions:
+
+```
+git clone https://github.com/StoryUniverseStudio/asset-format
+git clone https://github.com/StoryUniverseStudio/leather-strap
+python3 asset-format/asset_tool.py fetch leather-strap
+```
+
 1. **For an adjustable one,** open `Leather strap.blend`, or append the **Leather strap** object to your scene. Select it and change the settings in its Geometry Nodes modifier.
 2. **For a ready-made one,** append it from the Hero, Standard or Background file.
 3. **To follow a curve,** draw one, add the **Leather strap** Geometry Nodes modifier to it, and choose the materials again. Set **Across** to the direction the strap's width should face.
@@ -74,7 +82,7 @@ Names, sizes and origins match in every file, so you can swap one level for anot
 
 ## Rebuilding it
 
-The scripts that make these files are in `source`. They need [Metal sheet](https://github.com/StoryUniverseStudio/metal-sheet) in a folder beside this one, which `python3 asset-format/asset_tool.py fetch leather-strap --build` gets. The finished files don't. From this folder, run:
+The scripts that make these files are in `source`. They need [Metal sheet](https://github.com/StoryUniverseStudio/metal-sheet) in a folder beside this one, which `python3 asset-format/asset_tool.py fetch leather-strap --build` gets. So does the adjustable file, but the ready-made ones don't. From this folder, run:
 
 ```
 blender -b --factory-startup --python-exit-code 1 -P source/build.py
@@ -108,4 +116,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** the adjustable file links to its part instead of holding a copy, so it needs its folder beside it. The shapes and settings are the same
 - **1.0.0:** first version
