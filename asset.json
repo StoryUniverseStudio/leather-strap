@@ -1,17 +1,70 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.3.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "leather-strap",
   "title": "Leather strap",
   "description": "An adjustable leather strap for Blender that follows any curve: belts, stirrup straps, reins and bag straps.",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/leather-strap",
   "tags": ["belt", "harness", "leather", "saddlery", "strap"],
   "thumbnail": "images/thumbnail.jpg",
   "blender": {"tested": "5.3"},
-  "dependencies": {"open": {"StoryUniverseStudio/metal-sheet": "1.2.2"}, "build": {"StoryUniverseStudio/metal-sheet": "1.2.2"}},
+  "dependencies": {"open": {"StoryUniverseStudio/metal-sheet": "1.3.0"}},
+  "presets": [
+    {
+      "id": "holed-strap-600",
+      "name": "Holed strap 600",
+      "offer": {"kind": "node_group", "name": "Leather strap"},
+      "settings": {"Seed": 1, "Holes": 6, "Stitched": true}
+    },
+    {
+      "id": "plain-strap-600",
+      "name": "Plain strap 600",
+      "offer": {"kind": "node_group", "name": "Leather strap"},
+      "settings": {"Seed": 2, "End 2": "Square"}
+    },
+    {
+      "id": "belt-1000",
+      "name": "Belt 1000",
+      "offer": {"kind": "node_group", "name": "Leather strap"},
+      "settings": {"Seed": 3, "Length": 1.0, "Width": 0.034, "Holes": 6, "Hole spacing": 0.028, "First hole": 0.07}
+    },
+    {
+      "id": "thin-strap-300",
+      "name": "Thin strap 300",
+      "offer": {"kind": "node_group", "name": "Leather strap"},
+      "settings": {
+        "Seed": 4,
+        "Length": 0.3,
+        "Width": 0.016,
+        "Thickness": 0.0025,
+        "Edge radius": 0.0008,
+        "Tip length": 0.018,
+        "Holes": 4,
+        "Hole size": 0.004,
+        "Hole spacing": 0.018,
+        "First hole": 0.035,
+        "Stitch inset": 0.003
+      }
+    },
+    {
+      "id": "wide-strap-500",
+      "name": "Wide strap 500",
+      "offer": {"kind": "node_group", "name": "Leather strap"},
+      "settings": {
+        "Seed": 5,
+        "Length": 0.5,
+        "Width": 0.06,
+        "Thickness": 0.0045,
+        "End 1": "Rounded",
+        "End 2": "Rounded",
+        "Stitched": true,
+        "Stitch inset": 0.006
+      }
+    }
+  ],
   "interface": {
     "offers": [
       {
@@ -118,41 +171,6 @@
         "attributes": ["UVMap", "cavity", "edge", "grime", "tone", "wear"]
       },
       {"name": "Leather strap", "kind": "object", "file": "Leather strap.blend"}
-    ],
-    "ready_made": [
-      {
-        "file": "Leather strap - Hero.blend",
-        "level": "Hero",
-        "items": [
-          {"name": "Belt 1000", "size": [1.0, 0.0345, 0.0038]},
-          {"name": "Holed strap 600", "size": [0.6, 0.0284, 0.0049]},
-          {"name": "Plain strap 600", "size": [0.6, 0.0284, 0.0038]},
-          {"name": "Thin strap 300", "size": [0.3, 0.0163, 0.0027]},
-          {"name": "Wide strap 500", "size": [0.5, 0.0605, 0.0058]}
-        ]
-      },
-      {
-        "file": "Leather strap - Standard.blend",
-        "level": "Standard",
-        "items": [
-          {"name": "Belt 1000", "size": [1.0, 0.0345, 0.0038]},
-          {"name": "Holed strap 600", "size": [0.6, 0.0284, 0.0038]},
-          {"name": "Plain strap 600", "size": [0.6, 0.0284, 0.0038]},
-          {"name": "Thin strap 300", "size": [0.3, 0.0163, 0.0027]},
-          {"name": "Wide strap 500", "size": [0.5, 0.0605, 0.0047]}
-        ]
-      },
-      {
-        "file": "Leather strap - Background.blend",
-        "level": "Background",
-        "items": [
-          {"name": "Belt 1000", "size": [1.0, 0.034, 0.0035]},
-          {"name": "Holed strap 600", "size": [0.6, 0.028, 0.0035]},
-          {"name": "Plain strap 600", "size": [0.6, 0.028, 0.0035]},
-          {"name": "Thin strap 300", "size": [0.3, 0.016, 0.0025]},
-          {"name": "Wide strap 500", "size": [0.5, 0.06, 0.0045]}
-        ]
-      }
     ]
   }
 }

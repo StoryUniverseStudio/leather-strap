@@ -22,7 +22,7 @@ python3 asset-format/asset_tool.py fetch leather-strap
 ```
 
 1. **For an adjustable one,** open `Leather strap.blend`, or append the **Leather strap** object to your scene. Select it and change the settings in its Geometry Nodes modifier.
-2. **For a ready-made one,** append it from the Hero, Standard or Background file.
+2. **For a common size,** use the settings under [Common sizes](#common-sizes).
 3. **To follow a curve,** draw one, add the **Leather strap** Geometry Nodes modifier to it, and choose the materials again. Set **Across** to the direction the strap's width should face.
 4. Replace the two placeholder materials. The pictures here show **Leather** from [Leather](https://github.com/StoryUniverseStudio/leather) and **Linen thread** from [Canvas](https://github.com/StoryUniverseStudio/canvas).
 
@@ -56,8 +56,13 @@ Made and tested in Blender 5.3. Older versions haven't been tested.
 | Leather, Thread | The materials |
 | Detail | Hero, Standard or Background |
 
+## Common sizes
 
-## Ready-made pieces
+These are settings, not finished files. Each one is under `presets` in [asset.json](asset.json), so you can set the same numbers yourself, or have a finished shape made. For that you need [Asset format](https://github.com/StoryUniverseStudio/asset-format) in a folder beside this one:
+
+```
+blender -b --factory-startup --python-exit-code 1 -P ../asset-format/compile.py -- asset.json --library .. --make "holed-strap-600:Hero"
+```
 
 | Piece | Size | For |
 |---|---|---|
@@ -67,17 +72,17 @@ Made and tested in Blender 5.3. Older versions haven't been tested.
 | Thin strap 300 | 30 cm × 16 mm | Bags and bridles |
 | Wide strap 500 | 50 cm × 60 mm | Harness and slings |
 
-Names, sizes and origins match in every file, so you can swap one level for another.
+Names, sizes and origins match at every level, so you can swap one level for another.
 
 ## Detail levels
 
 ![Hero, Standard and Background versions](images/detail-levels.jpg)
 
-| Level | File | Faces on Holed strap 600 |
-|---|---|---|
-| Hero | `Leather strap - Hero.blend` | 70,006 |
-| Standard | `Leather strap - Standard.blend` | 5,590 |
-| Background | `Leather strap - Background.blend` | 114 |
+| Level | Faces on Holed strap 600 |
+||---|---|
+| Hero | 70,006 |
+| Standard | 5,590 |
+| Background | 114 |
 
 ![Close-up at Hero detail](images/close-up.jpg)
 
@@ -86,15 +91,11 @@ Names, sizes and origins match in every file, so you can swap one level for anot
 - Five point attributes, from 0 to 1, are there for your materials to use: `edge`, `wear`, `cavity` in the pressed lines, `grime` and `tone`.
 - The UV map is called `UVMap`. One unit is 1 metre, with U along the strap.
 
-## Rebuilding it
+## Changing the design
 
-The scripts that make these files are in `source`. They need [Metal sheet](https://github.com/StoryUniverseStudio/metal-sheet) in a folder beside this one, which `python3 asset-format/asset_tool.py fetch leather-strap --build` gets. So does the adjustable file, but the ready-made ones don't. From this folder, run:
+You don't need any scripts to use this. The one that makes the Blender file is in [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring), with those for our other assets.
 
-```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
-```
-
-Notes for AI agents are in [AGENTS.md](AGENTS.md). The version, and exact versions of what it's built from, are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
+Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
 ## Textures
 
@@ -122,6 +123,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.3.0:** finished files are no longer stored here. Their settings are under `presets` in `asset.json`, and [Asset format](https://github.com/StoryUniverseStudio/asset-format) makes them. The script has moved to [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring). The adjustable file is the same
 - **1.2.0:** a **Face the surface** setting, off to start with, for straps that lie on something. Everything else is the same
 - **1.1.0:** the adjustable file links to its part instead of holding a copy, so it needs its folder beside it. The shapes and settings are the same
 - **1.0.0:** first version
