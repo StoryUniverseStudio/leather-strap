@@ -42,6 +42,7 @@ Made and tested in Blender 5.3. Older versions haven't been tested.
 | Width, Thickness | The size |
 | Edge radius | How rounded the edges are |
 | Across | The direction the width faces, on a curve |
+| Across in the middle | For a strap that twists between its ends, such as slack webbing lying in a loop on its edge. At 0, 0, 0 it keeps to Across all the way |
 | Face the surface | For a curve laid with Lay on surface: the strap turns to lie flat. Across is still used where the curve was left as drawn |
 | End 1, End 2 | Square, Rounded or Pointed |
 | Tip length | For pointed ends |
@@ -123,6 +124,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.4.0:** an **Across in the middle** setting for straps that twist, off to start with. Everything else is the same
 - **1.3.0:** finished files are no longer stored here. Their settings are under `presets` in `asset.json`, and [Asset format](https://github.com/StoryUniverseStudio/asset-format) makes them. The script has moved to [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring). The adjustable file is the same
 - **1.2.0:** a **Face the surface** setting, off to start with, for straps that lie on something. Everything else is the same
 - **1.1.0:** the adjustable file links to its part instead of holding a copy, so it needs its folder beside it. The shapes and settings are the same

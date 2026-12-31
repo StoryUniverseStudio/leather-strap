@@ -39,6 +39,7 @@ for name, value in settings.items():
 - **On a curve:** add the node group as a modifier on a Curve object. It runs the whole length, with End 1 at the start. The curve's own bevel should be 0.
 - **The curve is the middle of the strap's thickness,** so two straps lying together need curves one thickness apart.
 - **Across** must not point along the curve. For a strap that loops in the YZ plane, use X.
+- **Across in the middle** turns the width from Across to this direction and back again along the curve. Use it where a loop's bend would otherwise point along Across. It doesn't work with Face the surface.
 - **Straight pieces** are centred on the origin, along X, with the underside at about Z = 0.
 - **Holes** are measured from End 2. Background has no holes or stitches.
 - **It doesn't know about collisions.** Draw the curve so that it clears whatever is underneath, or put [Lay on surface](https://github.com/StoryUniverseStudio/lay-on-surface) before it, with the same Width.
